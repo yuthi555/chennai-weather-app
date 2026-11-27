@@ -28,7 +28,7 @@ pipeline {
 
         stage('Run Application') {
             steps {
-                bat 'start /B node app.js'
+                bat 'node app.js'
             }
         }
 
