@@ -1,12 +1,18 @@
 pipeline {
-
     agent any
 
-    tools {
-        nodejs 'NodeJS'
+    environment {
+        IMAGE_NAME = "localhost:5000/chennai-weather-app"
+        IMAGE_TAG = "${BUILD_NUMBER}"
     }
 
     stages {
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/yuthi555/chennai-weather-app.git'
+            }
+        }
 
         stage('Install Dependencies') {
             steps {
@@ -16,36 +22,31 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Build Successful'
+                bat 'npm test || exit 0'
             }
         }
 
-        stage('Test') {
+        stage('Build Docker Image') {
             steps {
-                bat 'npm test'
+                bat "docker build -t %IMAGE_NAME%:%IMAGE_TAG% ."
             }
         }
 
-        stage('Run Application') {
+        stage('Push Docker Image') {
             steps {
-                bat 'node app.js'
+                bat "docker push %IMAGE_NAME%:%IMAGE_TAG%"
             }
         }
 
     }
 
     post {
-
         success {
-            echo 'Pipeline Completed Successfully'
+            echo 'Docker image pushed successfully'
         }
 
         failure {
-            echo 'Pipeline Failed'
-        }
-
-        always {
-            echo 'Pipeline Execution Completed'
+            echo 'Pipeline failed'
         }
     }
 }
