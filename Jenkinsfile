@@ -26,15 +26,26 @@ pipeline {
             }
         }
 
+        stage('Run Application') {
+            steps {
+                bat 'start /B node app.js'
+            }
+        }
+
     }
 
     post {
+
         success {
             echo 'Pipeline Completed Successfully'
         }
 
         failure {
             echo 'Pipeline Failed'
+        }
+
+        always {
+            echo 'Pipeline Execution Completed'
         }
     }
 }
