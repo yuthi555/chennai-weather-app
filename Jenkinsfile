@@ -2,6 +2,10 @@ pipeline {
 
     agent any
 
+    tools {
+        nodejs 'NodeJS'
+    }
+
     stages {
 
         stage('Install Dependencies') {
@@ -26,11 +30,11 @@ pipeline {
 
     post {
         success {
-            echo 'Pipeline completed successfully'
+            echo 'Pipeline Completed Successfully'
         }
 
         failure {
-            echo 'Pipeline failed'
+            echo 'Pipeline Failed'
         }
     }
 }
