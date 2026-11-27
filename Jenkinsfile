@@ -6,7 +6,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git 'https://github.com/YOUR_GITHUB_USERNAME/chennai-weather-app.git'
+                git 'https://github.com/yuthi555/chennai-weather-app.git'
             }
         }
 
