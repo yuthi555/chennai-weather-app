@@ -1,13 +1,11 @@
-FROM node:18-alpine
+FROM python:3.11
 
 WORKDIR /app
 
-COPY package*.json ./
-
-RUN npm install
-
 COPY . .
 
-EXPOSE 3000
+RUN pip install -r requirements.txt
 
-CMD ["node", "app.js"]
+EXPOSE 5000
+
+CMD ["python","app.py"]
